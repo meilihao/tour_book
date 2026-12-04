@@ -1,4 +1,7 @@
 # IOT
+ref:
+- [物联网设备模型（Thing Model）技术白皮书](https://gateway.gitlink.org.cn/api/file/open/download/12129)
+
 ## FAQ
 ### DTU和RTU区别
 在工业自动化和物联网领域，DTU (Data Transfer Unit，数据传输单元) 和 RTU (Remote Terminal Unit，远程终端单元) 都是用于远程数据通信的设备，但它们在功能、智能程度和应用场景上存在显著区别.

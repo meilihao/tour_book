@@ -2211,3 +2211,17 @@ clean:
 
 ### EXPORT_API
 定义动态链接库的导出符号
+
+### `gnu::packed`
+```c++
+struct [[gnu::packed]] FramebufferInfo {
+    uint64_t physical;
+    uint32_t pitch;
+    uint32_t width;
+    uint32_t height;
+    uint32_t bpp;
+    uint32_t red_size, red_shift, green_size, green_shift, blue_size, blue_shift;
+}; 
+```
+
+[[gnu::packed]] 和 __attribute__((packed)) 在功能上等价，都是告诉编译器取消结构体填充。核心区别在于语法标准与编译器兼容性：前者是 C++11 引入的标准属性语法（但 gnu 前缀表明它仍是 GCC 扩展），后者是传统的 GNU 扩展语法.

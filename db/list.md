@@ -32,6 +32,9 @@
 ## 大数据
 - [《大数据理论与实践》课程学习材料仓库](https://github.com/ForceInjection/Big-Data-Theory-and-Practice)
 
+## kv
+- [Tendis : 一套完全兼容Redis 协议、数据全量落盘的分布式KV 存储](https://mp.weixin.qq.com/s/8N1PyJhk4ezua-ALLC65Qw)
+
 ## next db
 ### OceanBase
 - [蚂蚁金服庆涛：OceanBase支撑2135亿成交额背后的技术原理](https://blog.51cto.com/u_14164343/2344929)

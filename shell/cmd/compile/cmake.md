@@ -27,6 +27,12 @@ $ cmake ..
 $ make -j
 ```
 
+## 其他命令
+```bash
+$ cmake --help-variable-list # 查看cmake内置变量
+$ cmake --help-variable CMAKE_BUILD_TYPE # 内置内置的help
+```
+
 ## FAQ
 ### No CMAKE_CXX_COMPILER could be found
 - gcc: `apt install g++`

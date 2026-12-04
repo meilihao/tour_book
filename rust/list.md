@@ -1,6 +1,7 @@
 # rust
 ref:
 - [美国 CISA 建议放弃 C/C++，消除内存安全漏洞](https://www.oschina.net/news/269933/cisa-the-case-for-memory-safe-roadmaps)
+- [Google Rust 编码风格指南](https://mp.weixin.qq.com/s/XgLaNXgS_OloMReRMTM7Rw)
 
 ## 解题和example
 - [github.com/QMHTMY/RustBook](https://github.com/QMHTMY/RustBook)

@@ -15,7 +15,7 @@
 - Clang-Format : format proto3 using by google
 
     `apt install clang-format`
-- CMake
+- CMake Tools
 
 db:
 - database client
@@ -338,3 +338,6 @@ ps: 启用tags和非启用tags的文件gols是互斥识别的
 
 ### clangd报`clang pp_file_not_found`, 但配置`.clangd`的`CompileFlags#Add`不起作用
 用构建目录下的`compile_commands.json`链接到项目根目录下来代替, 需重启lsp
+
+### `TRAE CN` go test调用api输出的json的"access_token"内容被替换为"******"
+如果不输出access_token内容, 程序执行无影响. 在终端或Qoder CN IDE执行该test正常

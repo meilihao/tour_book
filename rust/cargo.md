@@ -63,7 +63,7 @@ Rust 有许多功能可用于组织和管理代码, 包括哪些内容可以被�
 
     使用 Cargo workspace可以节省编译时间和磁盘空间.
 
-- 包（Packages） : **Cargo 的一个功能概念**, 用于管理crate, 比如允许构建、测试和分享 crate
+- 包（Packages） : **Cargo 的一个功能概念**, 一个或多个 crate 的集合，由Cargo.toml描述, 用于管理crate, 比如允许构建、测试和分享 crate
 
     **一个包会包含有一个 Cargo.toml 文件**，描述了包的基本信息以及依赖项以及如何去构建这些 crate.
 
@@ -78,7 +78,7 @@ Rust 有许多功能可用于组织和管理代码, 包括哪些内容可以被�
 
     如果一个包同时含有 src/main.rs 和 src/lib.rs，则它有两个 crate：一个库和一个二进制项，且名字都与包相同. 通过将文件放在 src/bin 目录下，一个包可以拥有多个二进制 crate：每个 src/bin 下的文件都会被编译成一个独立的二进制 crate.
 
-- crate : mod的集合, 一个模块的树形结构，它形成了库或二进制项目, 存在于`包`中.
+- crate : Rust 编译器一次编译的最小单位, 是mod的集合, 是一棵模块树，它形成了库或二进制项目, 存在于`包`中.
 
     crate root 是一个源文件(main.rs/lib.rs), Rust 编译器以它为起始点, 同时也是 crate 的根模块, 其名与package名相同.
 
@@ -88,7 +88,7 @@ Rust 有许多功能可用于组织和管理代码, 包括哪些内容可以被�
 
     > `#[macro_use] extern crate mime;` : 将 Cargo.toml 文件中指定的 mine 引入程序中, 并会使用mine导出的宏
 
-- 模块（Modules即mod）和 use : 允许控制作用域和路径的私有性
+- 模块（Modules即mod）和 use : 在 crate 内部用mod划分的命名空间，用来组织代码、控制可见性
 
     模块既是 Rust 的命名空间，也是函数、类型、常量等构成 Rust 程序或库的容器.
 
@@ -177,11 +177,21 @@ Rust 有许多功能可用于组织和管理代码, 包括哪些内容可以被�
 
 Rust的代码从逻辑上是分 crate 和 mod 管理的. crate 可以理解为"项目". 每个 crate 是一个完整的编译单元，它可以生成为一个 lib 或者可执行文件. 而在 crate 内部则由 mod 管理, mod 大家可以理解为 namespace. 可以使用 use 语句把其他模块中的内容引入到当前模块中来, 这样就解决了局部模块路径过长的问题. 对于同名导入可用`use ... as ...`解决.
 
+"薄 main + 厚 lib"是 Rust 非常推荐的架构：核心逻辑放在库中（便于测试和复用）.
+
+use 默认只在当前作用域生效, 使用pub use，这叫重导出（re-export）, 实现把引入的项再对外公开给调用者.
+
 Rust 有一个极简标准库， 叫作 std ，除了极少数嵌入式系统下无法使用标准库之外，绝大部分情况下，我们都需要用到标准库里面的东西. 为了给大家减少麻烦， Rust 编译器对标准库有特殊处理. 默认情况下，用户不需要手动添加对标准库的依赖 ，编译器会自动引人对标准库的依赖. 除此之外 ，标准库中的某些 type, trait、 function, macro 等实在是太常用了, 每次都写 use 语句确实非常无聊，因此标准库提供了一个[`std::prelude`'](https://github.com/rust-lang/rust/blob/master/library/std/src/prelude/mod.rs)模块(doc在[这](https://doc.rust-lang.org/std/prelude/index.html))，在这个模块中导出了一些最常见的类型, trait 等东西, 编译器会为用户写的每个 crate 自动插入一句话：`use std::prelude::*;`, 这样，标准库里面的这些最重要的类型, trait 等名字就可以直接使用，而无须每次都写全称或者 use 语句. 如果需要的类型不在 prelude 中，则必须使用 use 语句显式地将其引入作用域.
 
 > [std::prelude](https://doc.rust-lang.org/std/prelude/)目前的[mod.rs](https://github.com/rust-lang/rust/blob/master/library/core/src/prelude/mod.rs) 中, 直接导出了 v1 和 `rust_<edition>` 模块中的内容, 而 [v1.rs](https://github.com/rust-lang/rust/blob/master/library/core/src/prelude/v1.rs) 和`rust_<edition>`中则是编译器为我们自动导入的相关trait和类型.
 
+Rust API 指南有一条风格约定:1
+1. 引入函数时，惯例是引入它的父模块，调用时保留`模块::函数()`，这样能清楚表明函数不是本地定义的
+1. 引入结构体、枚举等类型时，惯例是直接引入完整路径（类型本身）
+
 ### workspace
+当开发一组相互关联的 crate（比如一个主程序 + 几个工具库），可以使用workspace（工作区），让它们共享同一个 Cargo.lock 和 target 目录，协同构建
+
 一个 workspace 可以包含一到多个 crates，当代码发生改变时，只有涉及的 crates 才需要重新编译.
 
 ### 使用第三方包
@@ -242,8 +252,14 @@ Rust也不建议以`-rs`或`_rs`为后缀来命名包名, 而且会强制性的�
 
     通常， Cargo 会对它无法识别的键或属性向用户发出警告，但是包含元数据的部分是个例外。它们会被 Cargo 忽略，因此可以用于配置项目所需的任何键/值对.
 
-`[features]`: 与条件编译功能相关
+`[features]`: 与条件编译功能相关, 让功能按需编译，减小体积
 - `default = ["mysql"]`:  用户在构建程序时如果没有手动覆盖功能集，则只会引入 mysql 而不包括sqlite
+
+    启用方法:
+    ```json
+    cargo build --features json,tls
+    cargo build --no-default-features
+    ```
 
 `[lib]`: 表示最终编译目标的信息
 - name
@@ -251,6 +267,29 @@ Rust也不建议以`-rs`或`_rs`为后缀来命名包名, 而且会强制性的�
 - path : 库入口, 默认是`src/lib.rs`
 - test : 可否使用单元测试
 - bench : 可否使用性能基准测试
+`[dependencies]`: 正常依赖
+`[dev-dependencies]`: 仅测试/示例/bench
+`[build-dependencies]`: build.rs 构建脚本使用
+`[profile]`: 调优
+
+    ```conf
+    [profile.dev]
+    opt_level = 0
+
+    [profile.release]
+    opt_level = 3
+    lto = true        # 链接时优化，更小更快（编译更慢）
+    codegen-units = 1 # 单单元，优化更充分
+    strip = true      # 去除符号，减小体积
+    panic = "abort"   # 不展开，减小体积（按需）
+
+    [profile.release-debug]
+    inherits = "release"
+    debug = true
+    ```
+
+## build.rs(构建脚本)
+在编译前执行：生成代码、编译 C、设置 cfg
 
 ## 测试
 cargo支持的测试:

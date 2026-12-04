@@ -6,6 +6,7 @@ ref:
 1. ruff
 
 ## setting
+`~/.config/zed/settings.json`:
 ```json
 {
   "ui_font_size": 16,
@@ -15,12 +16,26 @@ ref:
     "light": "One Dark",
     "dark": "One Dark"
   },
-  "proxy": "socks5://127.0.0.1:20170",
+  "lsp": {
+    "gopls": {
+      "initialization_options": {
+        "gofumpt": true,
+        "buildFlags": [
+          "-v"
+        ]
+      }
+    }
+  },
   "languages": {
     "Python": {
-      "language_servers": ["!pylsp", "pyright", "ruff"]
+      "language_servers": ["!pylsp", "pyright", "ruff"],
+    },
+    "Go": {
+      "format_on_save": "on",
+      "formatter": "language_server"
     }
-  }
+  },
+  "proxy": "127.0.0.1:20171"
 }
 ```
 
@@ -75,7 +90,7 @@ pip install "python-lsp-server[all]"
 ### [`"Aquire image error A host memory allocation has failed" when opening editor`](https://github.com/zed-industries/zed/issues/42164)
 现象: 执行二进制后没有任何提示就退出
 
-根源: `env |grep so`:`LD_PRELOAD=/usr/NX/lib/libnxegl.so`(from nomachine), 图形渲染驱动被劫持
+根源: `env |grep so`:`LD_PRELOAD=/usr/NX/lib/libnxegl.so`(from nomachine, in `/etc/xdg/plasma-workspace/env/nx-sourceenv.sh`), 图形渲染驱动被劫持
 
 ### vscode + go无法跳转`This file may be excluded due to its build tags; try adding "-tags=<build tag>" to your gopls "buildFlags" configuration`
 使用了build tags, 需要gopls支持才能跳转

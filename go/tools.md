@@ -66,6 +66,7 @@
 	
 		- [Why Golang instead of Rust to develop the Krater desktop app](https://blog.moonguard.dev/why-golang-instead-of-rust-to-develop-the-krater-desktop-app)
 		- [web-to-desktop-framework-comparison](https://github.com/Elanis/web-to-desktop-framework-comparison)
+	- [Go 跨平台 UI 框架 wails mygo nsgo 横向对比](https://mp.weixin.qq.com/s/DU1_OKcV9LAGRHCgb7UyoA)
 - 任务队列
 
 	- [Asynq简单、可靠、高效的分布式任务队列](https://juejin.cn/post/7184406673879449658)
@@ -92,6 +93,8 @@
 
 	**SetBody()后resty可能修改body内容 by fmtBodyString()**, 实现AWS4-HMAC-SHA256时遇到
 - [github.com/guonaihong/gout](https://github.com/guonaihong/gout)
+
+	debug打印的内容可能与实际返回的类型不一致, 小概率遇到(json number变integer)
 
 ## error
 - [errgroup]()
@@ -199,6 +202,10 @@ https://pkg.go.dev/github.com/dgraph-io/badger?tab=importedby
 
 unipdf提取文字有水印干扰, 建议用github.com/ledongthuc/pdf
 
+## 调试
+### 符号
+- `go tool nm ./build/xxx-core | grep Version`
+
 ## cgo
 ### 调用so
 - https://kgithub.com/ebitengine/purego
@@ -208,7 +215,10 @@ unipdf提取文字有水印干扰, 建议用github.com/ledongthuc/pdf
 	input:
 	- char sParam[2000] = {0}; FV_GetDevParam(sParam) => var FV_GetDevParam func([]byte) int64
 
-## IDE
+## dev
+- [Motty 是一个桌面 SSH 客户端](https://github.com/t8y2/motty/blob/main/README.zh-CN.md)
+- [Arc 风格的 Markdown 编辑器](https://github.com/Ciao1019/ArcMD)
+
 ### FAQ
 #### vscode 智能提示突然消失
 vscode的go插件启用了gopls, 但gopls总是崩溃.

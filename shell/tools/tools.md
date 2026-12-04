@@ -14,6 +14,11 @@ ref:
 	1. 提前hash值
 	2. 用hashcat破解
 
+# 共享
+1. [deskflow](https://github.com/deskflow/deskflow)
+
+	共享键鼠
+
 # convert
 
 ## pdf
@@ -35,6 +40,7 @@ ref:
 # net
 - [rathole 是一个安全、稳定、高性能的内网穿透工具，用 Rust 语言编写](https://github.com/rathole-org/rathole)
 - [P2P STUN打洞: STUN Max(golang)](github.com/uk0/stun_max)
+- [sniffnet](https://mp.weixin.qq.com/s/LxcoMblKuFGjvQZqb2HN-A)
 
 # download
 ## uget+aria2
@@ -356,3 +362,14 @@ patch:
 2d1
 < export LD_LIBRARY_PATH=/snap/gnome-42-2204/176/usr/lib/x86_64-linux-gnu:/snap/gnome-42-2204/176/usr/lib/x86_64-linux-gnu/pulseaudio:$LD_LIBRARY_PATH
 ```
+
+### 微信截图不完整
+env: kubuntu 26.04 + wayland
+
+需xdg-desktop-portal重新授权, 步骤:
+1. 清除原错误授权
+```bash
+$ rm ~/.local/share/flatpak/db/screencast # GVariant 格式的数据库, 可通过flatpak permission-xxx命令修改
+$ systemctl --user restart xdg-permission-store.service
+```
+2. 点击截图, 弹出"与wechat共享屏幕", 选择"屏幕"设备即可, 不要选其他的"共享xxx"

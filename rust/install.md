@@ -40,7 +40,7 @@ rust有stable和nightly两个版本, 默认版本可通过`rustup show`查看.
 
 ## toolchians(工具链)
 ref:
-- [Clippy：Rust 官方代码质量增强工具完全指南](https://mp.weixin.qq.com/s/y_YSZKp9sNd2JoKQ-xlTEQ)
+- [clippy：Rust 官方代码质量增强工具完全指南](https://mp.weixin.qq.com/s/y_YSZKp9sNd2JoKQ-xlTEQ)
 
 - rustc : 编译器
 - cargo : 项目管理工具
@@ -60,6 +60,8 @@ ref:
 - rustfmt : 格式化工具
 - rust-gdb : 调试工具
 - rust-lldb: 调试工具
+- rust-analyzer
+- clippy
 
 ## 常用命令
 - `rustc -V` : rust version
